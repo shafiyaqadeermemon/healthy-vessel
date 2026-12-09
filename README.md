@@ -21,8 +21,7 @@ The data are not included in this repository.
 | `code/1_main_runs/` | the seven main runs, in order: healthy-vessel network v1 and v2 (context, second pass), classifiers and masked reference, feature ablation, extended experiments (extent, SHAP, statistics), plaque boundary refinement (M0–M2), boundary models v2 (M3–M5) | Google Colab, GPU |
 | `code/2_external/` | ImageCAS-X download (`download_imagecasx.py`, official file list in `filelist/`) and `paper2_core.py`, the shared library that also runs the external test | Google Colab, GPU |
 | `code/3_exports/` | export of centreline coordinates, cross-sections and lumen measures for the figures | Google Colab |
-| `code/4_figures/` | all manuscript figures and Tables 6–7 from the result tables | local Python |
-| `code/5_revision/` | analyses added during peer review (see below) | Colab (first two), local Python (last three) |
+| `code/5_revision/` | analyses added during peer review (see below) | Google Colab or local Python (see below) |
 
 ## Running the Colab scripts
 
@@ -44,30 +43,7 @@ All thresholds, cut-offs and model settings are chosen on the training patients 
 | `dice_mixed_model_vs_M1.py` | lesion Dice of M0, M2–M5 against M1 in a linear mixed model |
 | `external_120_analysis.py` | scan-bootstrap confidence intervals of the external endpoints and results by image quality |
 
-The three local scripts read the result tables in `source_data/` and `revision_results/` (placed next to `code/`) and write to `revision_outputs/`.
-
-## Local figure scripts
-
-```
-pip install -r requirements.txt
-cd code/4_figures
-python paper2_figures.py
-```
-
-Figures are written to `regenerated_figures/`. `paper2_figure_method_steps.py` and `paper2_figure_xsections.py` additionally need `source_data/cross_sections.npz`, which contains image data and is not distributed.
-
-| Manuscript | Script |
-|---|---|
-| Figure 1 | `paper2_figure1_pipeline.py` |
-| Figure 2 | `paper2_figure_method_steps.py` |
-| Figure 3 | `paper2_figure_xsections.py` |
-| Figures 4, 6, 8, 9 | `paper2_figures.py` |
-| Figure 5 | `paper2_forest.py` |
-| Figure 7 | `paper2_figure6_3d.py` |
-| Figure 10 | `paper2_figure_3d_stenosis.py` |
-| Figure 11 | `../5_revision/figure11_external_120.py` (120 scans; `paper2_figure_external.py` = original 20 scans) |
-| Graphical abstract | `paper2_graphical_abstract.py` |
-| Tables 6–7 | `stenosis_window_hybrid_vendor.py` |
+The local scripts (`revision_statistics.py`, `dice_mixed_model_vs_M1.py`, `external_120_analysis.py`, `figure11_external_120.py`) read the result tables in `source_data/` and `revision_results/` (placed next to `code/`) and write to `revision_outputs/`.
 
 ## Requirements
 
