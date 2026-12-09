@@ -1,0 +1,16 @@
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+torch
+SimpleITK
+pydicom
+nibabel
+scikit-image
+shap
+matplotlib
+plotly
+pillow
+openpyxl
+kaggle

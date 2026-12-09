@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+source_data/
+revision_results/
+revision_outputs/
+regenerated_figures/
+*.csv
+*.csv.gz
+*.xlsx
+*.npz
+*.npy
+*.pt
+*.pth
+*.nii
+*.nii.gz
+*.zip
+kaggle.json
